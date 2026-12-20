@@ -47,7 +47,7 @@ def _get(url, params=None, lock=_api_lock, last=_api_last, interval=API_INTERVAL
         if r.status_code == 429 or r.status_code >= 500:
             ra = r.headers.get("Retry-After")
             print(f"    [{r.status_code}] retry-after={ra} backoff={delay} {url[:60]}", file=sys.stderr, flush=True)
-            time.sleep(float(ra) if ra and ra.isdigit() else delay); delay = min(delay * 2, 120); continue
+            time.sleep(max(float(ra), delay) if ra and ra.isdigit() else delay); delay = min(delay * 2, 120); continue
         return r
     return None
 

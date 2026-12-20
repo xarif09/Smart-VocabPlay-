@@ -923,7 +923,7 @@
   "file": "File:Salt-crystals.jpg"
  },
  "food|POPCORN": {
-  "file": "File:Bowl of Popcorn (Unsplash).jpg"
+  "file": "File:Popcorn in a bowl.jpg"
  },
  "food|HONEY": {
   "file": "File:Runny hunny.jpg"
@@ -2403,5 +2403,17 @@
  },
  "vehicles|PADDLE BOAT": {
   "file": "File:Ōhori Park The swanboats on Ōhori Ike Ōhorikōen Chūō-ku Fukuoka 20260807 150518.jpg"
+ },
+ "food|CHOCOLATE": {
+  "file": "File:Green and Black's dark chocolate bar 1.jpg"
+ },
+ "food|ONION": {
+  "file": "File:Red Onion on White.JPG"
+ },
+ "food|SMOOTHIE": {
+  "file": "File:Glass of strawberry smoothie (6828826294).jpg"
+ },
+ "food|LUNCH": {
+  "file": "File:Box-veggies-and-two-apples.jpg"
  }
 }

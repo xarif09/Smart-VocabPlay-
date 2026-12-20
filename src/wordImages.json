@@ -2639,11 +2639,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg"
  },
  "food|CHOCOLATE": {
-  "author": "Wilfredor",
   "file": "w/food__chocolate.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_1.jpg",
+  "author": "Mx. Granger",
   "license": "CC0",
-  "score": 1.117,
-  "src": "https://commons.wikimedia.org/wiki/File:Rocky_Mountain_chocolates.jpg"
+  "score": 1.0
  },
  "food|COCOA": {
   "author": "Personal Creations",
@@ -2835,11 +2835,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Lemonade_-_27682817724.jpg"
  },
  "food|LUNCH": {
-  "author": "U.S. Department of Agriculture",
   "file": "w/food__lunch.jpg",
-  "license": "Public domain",
-  "score": 1.058,
-  "src": "https://commons.wikimedia.org/wiki/File:School_lunch_tray_MyPlate_20210810-FNS-UNC-0015.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:Box-veggies-and-two-apples.jpg",
+  "author": "Hay Kranen",
+  "license": "CC0",
+  "score": 0.313
  },
  "food|MANGO STICKY RICE": {
   "author": "Kenamparo",
@@ -2884,11 +2884,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
  },
  "food|ONION": {
-  "author": "Colin",
   "file": "w/food__onion.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG",
+  "author": "Colin",
   "license": "CC BY-SA 3.0",
-  "score": 1.164,
-  "src": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg"
+  "score": 1.0
  },
  "food|PAD THAI": {
   "author": "Takeaway",
@@ -2940,11 +2940,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Pizza_food.jpg"
  },
  "food|POPCORN": {
-  "author": "Alex Munsell alexmunsell",
   "file": "w/food__popcorn.jpg",
+  "src": "https://commons.wikimedia.org/wiki/File:Popcorn_in_a_bowl.jpg",
+  "author": "Ziongarage",
   "license": "CC0",
-  "score": 0.899,
-  "src": "https://commons.wikimedia.org/wiki/File:Bowl_of_Popcorn_(Unsplash).jpg"
+  "score": 0.999
  },
  "food|PORRIDGE": {
   "author": "Daiju Azuma",
@@ -3017,11 +3017,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Nori.jpg"
  },
  "food|SMOOTHIE": {
-  "author": "Mike65444",
   "file": "w/food__smoothie.jpg",
-  "license": "CC BY-SA 2.0",
-  "score": 1.197,
-  "src": "https://commons.wikimedia.org/wiki/File:Fruit_smoothie_(8475314736).png"
+  "src": "https://commons.wikimedia.org/wiki/File:Glass_of_strawberry_smoothie_(6828826294).jpg",
+  "author": "woodleywonderworks",
+  "license": "CC BY 2.0",
+  "score": 0.921
  },
  "food|SODA": {
   "author": "Self Scanned",

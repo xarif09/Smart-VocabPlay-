@@ -3104,17 +3104,21 @@ function useWordImage(w) {
   return { url: url || "", title, loading: title && url === undefined };
 }
 // รูปคำศัพท์: มีรูปจริง → แสดงรูป (อีโมจิเล็กๆ มุมขวาล่าง) · ไม่มี/โหลดไม่ได้ → อีโมจิ
-function Pic({ w, size = 72, radius = 18, style = {}, fill = false }) {
+// จอเตี้ย (เช่น 360×640): เกมต้องจัดให้พอดีจอ ไม่ต้องเลื่อน
+const isShort = () => { try { return window.innerHeight < 700; } catch (_) { return false; } };
+// ความสูงรูปหลัก: ปกติ 46vh · ถ้าบอก reserve (px ที่ส่วนอื่นของหน้าใช้) จะย่อลงให้พอดีจอ แต่ไม่ต่ำกว่า 30vh
+const picMaxH = reserve => reserve ? `min(46vh, 430px, 92vw, max(30vh, calc(100dvh - ${reserve}px)))` : "min(46vh, 430px, 92vw)";
+function Pic({ w, size = 72, radius = 18, style = {}, fill = false, reserve }) {
   const { url } = useWordImage(w);
   const [err, setErr] = useState(false);
   useEffect(() => setErr(false), [url]);
   const concept = (!url || err) ? conceptFor(w) : null;
   // คำที่ไม่มีรูปถ่าย/ภาพออกแบบ → อีโมจิตัวใหญ่เต็มกล่องสีอ่อน (ไม่ทิ้งที่ว่าง)
   if ((!url || err) && !concept) return fill
-    ? <span data-emoji-box style={{ display:"flex",alignItems:"center",justifyContent:"center",maxWidth:"100%",height:"min(46vh, 430px, 92vw)",aspectRatio:"3/4",margin:"0 auto",borderRadius:22,background:`linear-gradient(135deg, ${T.secondaryC}, ${T.tertiaryC})`,fontSize:"min(26vh, 220px, 60vw)",lineHeight:1,...style }}><span style={{ filter:"drop-shadow(0 8px 14px rgba(0,0,0,.18))" }}>{w?.emoji}</span></span>
+    ? <span data-emoji-box style={{ display:"flex",alignItems:"center",justifyContent:"center",maxWidth:"100%",height:picMaxH(reserve),aspectRatio:"3/4",margin:"0 auto",borderRadius:22,background:`linear-gradient(135deg, ${T.secondaryC}, ${T.tertiaryC})`,fontSize:"min(26vh, 220px, 60vw)",lineHeight:1,...style }}><span style={{ filter:"drop-shadow(0 8px 14px rgba(0,0,0,.18))" }}>{w?.emoji}</span></span>
     : <span data-emoji-box style={{ fontSize:size,lineHeight:1,display:"inline-flex",alignItems:"center",justifyContent:"center",...style }}>{w?.emoji}</span>;
   // มาตรฐาน v3.20: กรอบ 3:4 แนวตั้งเสมอ รูปเต็มกรอบ (cover) ไม่มีขอบ · รูปมาตรฐานใหม่ครอป 3:4 มาแล้วจึงไม่ถูกตัดเพิ่ม
-  const MAXH = "min(46vh, 430px, 92vw)";
+  const MAXH = picMaxH(reserve);
   const fillBox = fill ? { height:MAXH, aspectRatio:"3/4", margin:"0 auto" } : { width:size * 1.7, aspectRatio:"3/4" };
   if (concept) return (
     <span style={{ position:"relative",display:"block",maxWidth:"100%",...fillBox,borderRadius:fill?24:radius,overflow:"hidden",...style }}>
@@ -3145,8 +3149,8 @@ function PicFill({ w, emojiSize = 40, fit }) {
   // รูปในช่อง: ถ้าสัดส่วนใกล้กรอบ (≤1.12 เท่า) → เต็มกรอบ (ตัดขอบนิดหน่อย) · ต่างมาก → แสดงทั้งรูปบนพื้นเรียบ ไม่เบลอ ไม่ตัดตัว
   return <CoverImg url={url} word={w.word} onError={() => setErr(true)} />;
 }
-function Emoji({ e, w, size=72, fill=true }) {
-  return <div style={{ textAlign:"center",lineHeight:1,padding:"6px 0 8px",display:"flex",justifyContent:"center" }}>{w ? <Pic w={w} size={size} fill={fill} /> : <span style={{ fontSize:size*1.3 }}>{e}</span>}</div>;
+function Emoji({ e, w, size=72, fill=true, reserve }) {
+  return <div style={{ textAlign:"center",lineHeight:1,padding:reserve?"2px 0 6px":"6px 0 8px",display:"flex",justifyContent:"center" }}>{w ? <Pic w={w} size={size} fill={fill} reserve={reserve} /> : <span style={{ fontSize:size*1.3 }}>{e}</span>}</div>;
 }
 // ปุ่มลำโพงใหญ่ สำหรับเกม "ฟังแล้วเลือกรูป" (เด็กที่ยังอ่านไม่ออกเล่นได้)
 function SoundPrompt({ onClick, pulse = true, size = 80, w, word, sub }) {
@@ -3230,7 +3234,8 @@ function QuizGame({ words, speak, track, onBack, limit=10, pool }) {
 // SPELL — 8 คำต่อรอบ
 // ═══════════════════════════════════════════════════════
 function SpellGame({ words, speak, track, onBack }) {
-  const qs = useMemo(() => shuffle(words).slice(0, 8), [words]);
+  // คำยาวเกิน 12 ตัวอักษร (3 แถว) ไม่พอดีจอและยากเกินสำหรับเด็ก → ใช้เฉพาะเมื่อคำสั้นมีไม่พอ
+  const qs = useMemo(() => { const ok = words.filter(w => w.word.length <= 12); return shuffle(ok.length >= 8 ? ok : words).slice(0, 8); }, [words]);
   const [idx, setIdx] = useState(0);
   const [pool, setPool] = useState([]);
   const [picked, setPicked] = useState([]);
@@ -3249,7 +3254,11 @@ function SpellGame({ words, speak, track, onBack }) {
   const ans=picked.map(p=>p.ch).join("");
   const correct=ans===cur.word;
   const wrong=ans.length===cur.word.length&&!correct;
-  const ts=cur.word.length<=4?52:cur.word.length<=6?46:44;
+  const short=isShort();
+  const ts=short?44:cur.word.length<=4?52:cur.word.length<=6?46:44;
+  const rows=Math.ceil(cur.word.length/6);   // คำยาวใช้ช่องตัวอักษรหลายแถว → ย่อรูปให้ทั้งหน้าพอดีจอ
+  const SPELL_RESERVE=short?(rows<=1?380:448):(rows<=1?0:rows===2?534:640);
+  const inMsg=short||rows>1;   // ข้อความเฉลยอยู่ในช่องตัวอักษร (ไม่ดันปุ่มลงล่าง)
   const tf=cur.word.length<=4?20:cur.word.length<=6?17:15;
 
   const tapLetter=l=>{
@@ -3271,14 +3280,21 @@ function SpellGame({ words, speak, track, onBack }) {
     <GameCard>
       <Bar left={`${idx+1}/${qs.length}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <Emoji e={cur.emoji} w={cur} size={56} />
-        <p style={{ textAlign:"center",fontWeight:600,fontSize:14,color:T.ink2,margin:"0 0 2px" }}>{cur.meaning}</p>
-        {cur.read && <p style={{ textAlign:"center",fontWeight:700,fontSize:13,color:T.primary,margin:"0 0 8px" }}>{cur.read}</p>}
-        <SndBtn onClick={()=>speak(cur.word,cur.meaning)} />
+        <Emoji e={cur.emoji} w={cur} size={56} reserve={SPELL_RESERVE} />
+        {short
+          ? <div style={{ display:"flex",alignItems:"center",justifyContent:"center",gap:8,margin:"0 0 6px" }}>
+              <span style={{ minWidth:0,fontWeight:600,fontSize:13,color:T.ink2,lineHeight:1.2 }}>{cur.meaning}{cur.read && <b style={{ color:T.primary }}> · {cur.read}</b>}</span>
+              <button onClick={()=>speak(cur.word,cur.meaning)} className="m3-press" aria-label="ฟัง EN+TH" style={{ ...GS.soundBtn,margin:0,flex:"none",padding:"0 14px",minHeight:44 }}>🔊 ฟัง</button>
+            </div>
+          : <>
+            <p style={{ textAlign:"center",fontWeight:600,fontSize:14,color:T.ink2,margin:"0 0 2px" }}>{cur.meaning}</p>
+            {cur.read && <p style={{ textAlign:"center",fontWeight:700,fontSize:13,color:T.primary,margin:"0 0 8px" }}>{cur.read}</p>}
+            <SndBtn onClick={()=>speak(cur.word,cur.meaning)} />
+          </>}
 
         <div style={{
-          minHeight:ts+12,display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center",alignItems:"center",
-          padding:"8px",borderRadius:16,marginBottom:10,
+          minHeight:ts+12,display:"flex",flexWrap:"wrap",gap:short?4:6,justifyContent:"center",alignItems:"center",
+          padding:short?"5px 4px":"8px",borderRadius:16,marginBottom:short?6:10,
           background:correct?T.okC:wrong?T.errorC:T.surfHigh,
           border:`2px dashed ${correct?T.ok:wrong?T.error:T.outlineV}`,
         }}>
@@ -3297,7 +3313,8 @@ function SpellGame({ words, speak, track, onBack }) {
           }
         </div>
 
-        <div style={{ display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center",minHeight:ts+6,marginBottom:10 }}>
+        <div style={{ display:"flex",flexWrap:"wrap",gap:short?4:6,justifyContent:"center",minHeight:ts+6,marginBottom:short?6:10 }}>
+          {inMsg&&correct&&<div style={{ alignSelf:"center",fontSize:13,fontWeight:700,color:T.onOkC }}>🎉 {cur.word} = {cur.meaning}</div>}
           {pool.map((l,i)=>(
             <button key={l.id} onClick={()=>tapLetter(l)} className="vp-card-hover"
               style={{ width:ts,height:ts,borderRadius:16,background:hint&&l.ch===cur.word[picked.length]?T.okC:T.card,color:T.primary,fontWeight:900,fontSize:tf,border:`3px solid ${hint&&l.ch===cur.word[picked.length]?T.ok:T.primaryC}`,cursor:"pointer",flexShrink:0,boxShadow:"0 4px 12px rgba(109,93,252,.18)",animation:`vpInUp .4s ${i*0.04}s both` }}>
@@ -3306,7 +3323,7 @@ function SpellGame({ words, speak, track, onBack }) {
           ))}
         </div>
 
-        {correct&&<div style={{ textAlign:"center",background:T.okC,borderRadius:14,padding:"8px",marginBottom:8,fontSize:13,fontWeight:700,color:T.onOkC }}>🎉 {cur.word} = {cur.meaning}</div>}
+        {correct&&!inMsg&&<div style={{ textAlign:"center",background:T.okC,borderRadius:14,padding:"8px",marginBottom:8,fontSize:13,fontWeight:700,color:T.onOkC }}>🎉 {cur.word} = {cur.meaning}</div>}
 
         <div style={{ display:"flex",gap:8 }}>
           <Pill onClick={()=>{setPool(shuffle(cur.word.split("").map((ch,i)=>({id:i,ch}))));setPicked([]);}} bg={T.ink3}>🔄 ใหม่</Pill>
@@ -3322,7 +3339,8 @@ function SpellGame({ words, speak, track, onBack }) {
 // MEMORY
 // ═══════════════════════════════════════════════════════
 function MemoryGame({ words, speak, track, onBack }) {
-  const PAIRS=Math.min(6,words.length);
+  const short=isShort();
+  const PAIRS=Math.min(short?4:6,words.length);   // จอเตี้ย: 8 ใบ (3 แถว) การ์ดยังใหญ่เท่าเดิมและไม่ต้องเลื่อน
   const mk=useCallback(()=>{
     const ch=shuffle(words).slice(0,PAIRS);
     return shuffle([
@@ -3363,7 +3381,7 @@ function MemoryGame({ words, speak, track, onBack }) {
     <GameCard>
       <Bar left={`${matched.length}/${PAIRS} คู่`} right={`${moves} ครั้ง`} />
       <div style={GS.body}>
-        <p style={{ textAlign:"center",fontSize:12,color:T.ink2,margin:"0 0 10px" }}>พลิกการ์ดทีละ 2 ใบ หาคู่ 🔊 คำ + รูป</p>
+        <p style={{ textAlign:"center",fontSize:12,color:T.ink2,margin:short?"0 0 6px":"0 0 10px" }}>พลิกการ์ดทีละ 2 ใบ หาคู่ 🔊 คำ + รูป</p>
         <div style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6,margin:"0 -8px" }}>
           {cards.map(c=>{
             const sf=!!open.find(x=>x.uid===c.uid)||matched.includes(c.mid);
@@ -3388,6 +3406,7 @@ function MemoryGame({ words, speak, track, onBack }) {
 // SPEED
 // ═══════════════════════════════════════════════════════
 function SpeedGame({ words, speak, showToast, track }) {
+  const short=isShort();
   const T=30;
   const [time,setTime]=useState(T);
   const [active,setActive]=useState(false);
@@ -3429,9 +3448,9 @@ function SpeedGame({ words, speak, showToast, track }) {
             <Pill onClick={()=>{setTime(T);setScore(0);scoreRef.current=0;setActive(true);next();}} bg={T.tertiary}>▶ เริ่ม!</Pill>
           </div>
           :<div>
-            <SoundPrompt onClick={()=>cur&&speak(cur.word,cur.meaning)} size={72} w={cur} />
-            <div style={{ display:"flex",justifyContent:"center",margin:"0 0 10px" }}>
-              <svg width="74" height="74" viewBox="0 0 74 74" style={{ animation:time<=5?"vpWiggle .4s infinite":"none" }}>
+            <SoundPrompt onClick={()=>cur&&speak(cur.word,cur.meaning)} size={short?56:72} w={cur} />
+            <div style={{ display:"flex",justifyContent:"center",margin:short?"-6px 0 6px":"0 0 10px" }}>
+              <svg width={short?52:74} height={short?52:74} viewBox="0 0 74 74" style={{ animation:time<=5?"vpWiggle .4s infinite":"none" }}>
                 <circle cx="37" cy="37" r="30" fill="none" stroke={T.surfHigh} strokeWidth="8" />
                 <circle cx="37" cy="37" r="30" fill="none" stroke={time>10?T.tertiary:T.error} strokeWidth="8" strokeLinecap="round" strokeDasharray={2*Math.PI*30} strokeDashoffset={2*Math.PI*30*(1-time/T)} transform="rotate(-90 37 37)" style={{ transition:"stroke-dashoffset 1s linear, stroke .3s" }} />
                 <text x="37" y="43" textAnchor="middle" fontSize="20" fontWeight="900" fill={time>10?T.onTertiaryC:T.onErrorC} fontFamily="Prompt, system-ui">{time}</text>
@@ -3440,7 +3459,7 @@ function SpeedGame({ words, speak, showToast, track }) {
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
               {opts.map(o=>(
                 <button key={o.id} onClick={()=>{ if(o.id===cur.id){scoreRef.current+=1;setScore(s=>s+1);track.correct(cur);next();}else{track.wrong(cur);showToast("❌","err");} }}
-                  style={{background:T.card,border:`3px solid ${T.cardBorder}`,boxShadow:`0 5px 0 ${T.cardEdge}`,borderRadius:20,padding:0,...TILE34,position:"relative",overflow:"hidden",cursor:"pointer"}}>
+                  style={{background:T.card,border:`3px solid ${T.cardBorder}`,boxShadow:`0 5px 0 ${T.cardEdge}`,borderRadius:20,padding:0,...TILE34,...(short?{height:"calc((100dvh - 346px) / 2)"}:{}),position:"relative",overflow:"hidden",cursor:"pointer"}}>
                   <PicFill w={o} emojiSize={40} />
                 </button>
               ))}
@@ -3732,7 +3751,7 @@ function DressPrompt({ w, onClick }) {
   const showTh = useContext(ThaiTextCtx);
   const longest = Math.max(4, ...w.word.split(/[\s-]+/).map(x => x.length));
   const fs = `max(15px, min(34px, calc((min(100vw, 520px) - 15.75vh - 96px) / ${(longest * 0.74).toFixed(2)})))`;
-  return <button onClick={onClick} aria-label="ฟังคำ" className="m3-press" style={{ display:"flex",alignItems:"center",gap:12,width:"100%",padding:8,marginBottom:10,borderRadius:28,background:T.card,border:`2px solid ${T.primaryC}`,cursor:"pointer",textAlign:"left" }}>
+  return <button onClick={onClick} aria-label="ฟังคำ" className="m3-press" style={{ display:"flex",alignItems:"center",gap:12,width:"100%",padding:6,marginBottom:6,borderRadius:28,background:T.card,border:`2px solid ${T.primaryC}`,cursor:"pointer",textAlign:"left" }}>
     <PicBox w={w} h="min(21vh, 240px)" r={20} style={{ margin:0,flex:"none" }} />
     <span style={{ flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:4 }}>
       <span className="vp-3d" style={{ "--edge":T.primaryEdge,"--d":"4px",width:52,height:52,borderRadius:26,display:"flex",alignItems:"center",justifyContent:"center",background:T.primary,color:T.onPrimary,marginBottom:4 }}>
@@ -3779,7 +3798,7 @@ function DressGame({ words, speak, showToast, track, allWords, onBack }) {
               else { wrongs.current+=1; track.wrong(target); showToast("ลองอีก 🧥","warn"); setTimeout(()=>setPicked(null),700); }
             }} disabled={!!picked}
               style={{minHeight:56,borderRadius:18,padding:4,display:"flex",flexDirection:"column",alignItems:"stretch",gap:3,background:me&&o.ok?T.okC:me&&!o.ok?T.errorC:T.secondaryC,border:`2px solid ${me&&o.ok?T.ok:me&&!o.ok?T.error:T.outlineV}`,cursor:"pointer"}}>
-              <PicBox w={o.w} h="min(calc((100dvh - 21vh - 250px) / 2), calc((min(100vw, 520px) - 80px) * 0.667), 230px)" r={13} emojiSize={54} />
+              <PicBox w={o.w} h="min(calc((100dvh - 21vh - 258px) / 2), calc((min(100vw, 520px) - 80px) * 0.667), 230px)" r={13} emojiSize={54} />
               <span style={{fontSize:12,fontWeight:800,color:T.ink,lineHeight:1.15}}>{o.w.word}</span>
             </button>
           ); })}
@@ -4192,6 +4211,7 @@ function FlashCards({ words, cat, speak, speakAt, setProgress, showToast, onDone
 // ═══════════════════════════════════════════════════════
 // ป้อนอาหารเพื่อนคู่หู (หมวดอาหาร/ผลไม้/ผัก): ฟังคำ+เห็นคำ → แตะรูปอาหาร → บินเข้าปากเพื่อนคู่หู
 function FeedGame({ words, speak, track, pet, hat, outfit, onBack }) {
+  const short=isShort();
   const N = 10;
   const qs = useMemo(() => shuffle(words).slice(0, N), [words]);
   const [i, setI] = useState(0); const [score, setScore] = useState(0);
@@ -4211,18 +4231,18 @@ function FeedGame({ words, speak, track, pet, hat, outfit, onBack }) {
     <GameCard>
       <Bar left={`😋 ${i + 1}/${qs.length}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <SoundPrompt onClick={() => speak(cur.word, cur.meaning)} w={cur} pulse={!lock} />
-        <div style={{ position:"relative",display:"flex",justifyContent:"center",margin:"4px 0 10px" }}>
+        <SoundPrompt onClick={() => speak(cur.word, cur.meaning)} w={cur} pulse={!lock} size={short?56:80} />
+        <div style={{ position:"relative",display:"flex",justifyContent:"center",margin:short?"-4px 0 6px":"4px 0 10px" }}>
           <span style={{ position:"absolute",left:"8%",top:6,background:T.card,color:T.ink,borderRadius:"18px 18px 6px 18px",padding:"6px 12px",fontWeight:800,fontSize:14,boxShadow:MD.shadow,zIndex:1 }}>{mood === "sad" ? "ไม่ใช่อันนี้~" : mood === "excited" ? "อร่อย! 😋" : "หิวแล้ว~"}</span>
           <div style={{ animation:mood === "excited" ? "vpBounce .5s ease-in-out 2" : mood === "sad" ? "vpWiggle .5s" : "vpFloatY 2.4s ease-in-out infinite" }}>
-            <Shape kind="cookie12" size={136} fill={mood === "excited" ? T.tertiaryC : T.primaryC} morph={mood === "excited"}>
-              {pet ? <PetAvatar pet={pet} hat={hat} outfit={outfit} size={78} mood={mood === "excited" ? "excited" : mood === "sad" ? "sad" : "happy"} talk={mood === "excited"} /> : <span style={{ fontSize:80 }}>😋</span>}
+            <Shape kind="cookie12" size={short?76:136} fill={mood === "excited" ? T.tertiaryC : T.primaryC} morph={mood === "excited"}>
+              {pet ? <PetAvatar pet={pet} hat={hat} outfit={outfit} size={short?46:78} mood={mood === "excited" ? "excited" : mood === "sad" ? "sad" : "happy"} talk={mood === "excited"} /> : <span style={{ fontSize:80 }}>😋</span>}
             </Shape>
           </div>
         </div>
         <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:8 }}>
           {opts.map(o => (
-            <button key={o.id} onClick={e => tap(o, e)} disabled={lock} aria-label="รูปอาหาร" style={{ position:"relative",...TILE34,padding:0,borderRadius:20,overflow:"hidden",border:`3px solid ${wrongId === o.id ? T.error : T.primaryC}`,background:T.card,cursor:"pointer",
+            <button key={o.id} onClick={e => tap(o, e)} disabled={lock} aria-label="รูปอาหาร" style={{ position:"relative",...TILE34,...(short?{height:"calc((100dvh - 354px) / 2)"}:{}),padding:0,borderRadius:20,overflow:"hidden",border:`3px solid ${wrongId === o.id ? T.error : T.primaryC}`,background:T.card,cursor:"pointer",
               transition:"transform .9s cubic-bezier(.5,-0.3,.7,1), opacity .9s",transform:fly === o.id ? "translateY(-200px) scale(.25) rotate(360deg)" : wrongId === o.id ? "translateX(6px)" : "none",opacity:fly === o.id ? 0 : lock && fly !== o.id ? .5 : 1,animation:wrongId === o.id ? "vpWiggle .4s" : "none" }}>
               <PicFill w={o} emojiSize={44} />
             </button>
@@ -4280,6 +4300,7 @@ function ListenGame({ words, speakAt, track, onBack, pool }) {
 // ═══════════════════════════════════════════════════════
 const SR = typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 function SpeakGame({ words, speak, track, onBack }) {
+  const short=isShort();
   const qs = useMemo(() => shuffle(words).slice(0, 8), [words]);
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
@@ -4324,17 +4345,19 @@ function SpeakGame({ words, speak, track, onBack }) {
     <GameCard>
       <Bar left={`🎤 ${idx+1}/${qs.length}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <Emoji e={cur.emoji} w={cur} size={52} />
-        <div style={{ textAlign:"center" }}>
-          <div style={{ fontSize:30,fontWeight:900,color:T.ink,letterSpacing:1 }}>{cur.word}</div>
+        <Emoji e={cur.emoji} w={cur} size={52} reserve={short?400:0} />
+        <div style={{ textAlign:"center",lineHeight:short?1.2:undefined }}>
+          <div style={{ fontSize:short?26:30,fontWeight:900,color:T.ink,letterSpacing:1 }}>{cur.word}</div>
           <div style={{ fontSize:16,fontWeight:700,color:T.primary }}>{cur.read}</div>
           <div style={{ fontSize:13,color:T.ink2 }}>{cur.meaning}</div>
         </div>
-        <SndBtn onClick={() => speak(cur.word, null)} />
-        <button onClick={listen} disabled={st === "listening"}
-          style={{ width:110,height:110,borderRadius:55,margin:"4px auto 8px",display:"flex",alignItems:"center",justifyContent:"center",fontSize:46,background:micBg,border:"none",cursor:"pointer",boxShadow:"0 8px 24px rgba(239,68,68,0.3)",animation:st==="listening"?"vpBounce .6s infinite":"none" }}>
-          {st === "ok" ? "✅" : "🎤"}
-        </button>
+        <div style={short?{ display:"flex",alignItems:"center",justifyContent:"center",gap:14,margin:"6px 0 4px" }:undefined}>
+          <button onClick={() => speak(cur.word, null)} className="m3-press" style={short?{ ...GS.soundBtn,margin:0 }:GS.soundBtn}>🔊 ฟัง EN+TH</button>
+          <button onClick={listen} disabled={st === "listening"} aria-label="ไมค์"
+            style={{ width:short?84:110,height:short?84:110,borderRadius:55,margin:short?0:"4px auto 8px",flex:"none",display:"flex",alignItems:"center",justifyContent:"center",fontSize:short?38:46,background:micBg,border:"none",cursor:"pointer",boxShadow:"0 8px 24px rgba(239,68,68,0.3)",animation:st==="listening"?"vpBounce .6s infinite":"none" }}>
+            {st === "ok" ? "✅" : "🎤"}
+          </button>
+        </div>
         <p style={{ textAlign:"center",fontSize:13,fontWeight:700,margin:"0 0 6px",color:st==="ok"?T.ok:st==="no"?T.error:T.ink2 }}>
           {st === "idle" && "แตะไมค์ แล้วพูดคำนี้"}
           {st === "listening" && "กำลังฟัง... พูดเลย!"}
@@ -4388,11 +4411,18 @@ function SentenceGame({ words, speak, track, onBack }) {
       <div style={GS.body}>
         <div style={{ textAlign:"center",marginBottom:8 }}>
           <PicBox w={cur} h="min(31vh, 290px)" />
-          <div style={{ fontSize:15,fontWeight:700,color:T.ink2,marginTop:8 }}>{cur.senTh}</div>
-          <div style={{ fontSize:11,color:T.ink3 }}>เรียงคำให้เป็นประโยคภาษาอังกฤษ</div>
+          {isShort()
+            ? <div style={{ display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:4 }}>
+                <span style={{ minWidth:0,fontSize:14,fontWeight:700,color:T.ink2,lineHeight:1.2,textAlign:"left" }}>{cur.senTh}</span>
+                <button onClick={() => speak(cur.sen, null)} className="m3-press" aria-label="ฟัง EN+TH" style={{ ...GS.soundBtn,margin:0,flex:"none",padding:"0 14px",minHeight:44 }}>🔊 ฟัง</button>
+              </div>
+            : <>
+              <div style={{ fontSize:15,fontWeight:700,color:T.ink2,marginTop:8 }}>{cur.senTh}</div>
+              <div style={{ fontSize:11,color:T.ink3 }}>เรียงคำให้เป็นประโยคภาษาอังกฤษ</div>
+            </>}
         </div>
-        <SndBtn onClick={() => speak(cur.sen, null)} />
-        <div style={{ minHeight:64,display:"flex",flexWrap:"wrap",gap:6,alignItems:"center",padding:10,borderRadius:14,marginBottom:10,background:done?(correct?T.okC:T.errorC):T.surfHigh,border:`2px dashed ${done?(correct?T.ok:T.error):T.outlineV}` }}>
+        {!isShort() && <SndBtn onClick={() => speak(cur.sen, null)} />}
+        <div style={{ minHeight:isShort()?56:64,display:"flex",flexWrap:"wrap",gap:6,alignItems:"center",padding:isShort()?5:10,borderRadius:14,marginBottom:isShort()?6:10,background:done?(correct?T.okC:T.errorC):T.surfHigh,border:`2px dashed ${done?(correct?T.ok:T.error):T.outlineV}` }}>
           {picked.length === 0 && <span style={{ color:T.ink3,fontSize:12 }}>แตะคำด้านล่างตามลำดับ</span>}
           {picked.map((l, i) => <button key={l.id} onClick={() => undo(i)} style={chip(done?(correct?T.ok:T.error):T.primary,"transparent","#fff")}>{l.t}</button>)}
         </div>

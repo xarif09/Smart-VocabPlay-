@@ -3153,8 +3153,8 @@ function SoundPrompt({ onClick, pulse = true, size = 80, w, word, sub }) {
   // โจทย์ = เสียง + คำเขียนเสมอ: การ์ดขาว ปุ่มลำโพงม่วงนูน · คำอังกฤษตัวใหญ่ Fredoka
   const showTh = useContext(ThaiTextCtx);
   const t = word ?? w?.word, m = showTh ? (sub ?? w?.meaning) : null;
-  const longest = t ? Math.max(...t.split(/\s+/).map(x => x.length)) : 0;   // ไม่ให้คำยาวขาดกลางคำ
-  const fs = !t ? 0 : `max(18px, min(44px, 10vw, calc((min(100vw, 520px) - 190px) / ${(Math.max(longest, 4) * 0.62).toFixed(2)})))`;
+  const longest = t ? Math.max(...t.split(/[\s-]+/).map(x => x.length)) : 0;   // ไม่ให้คำยาวขาดกลางคำ
+  const fs = !t ? 0 : `max(17px, min(44px, 10vw, calc((min(100vw, 520px) - 204px) / ${(Math.max(longest, 4) * 0.74).toFixed(2)})))`;   // ตัวพิมพ์ใหญ่ Fredoka กว้าง ~0.7em (W/M กว้างกว่า)
   return <button onClick={onClick} aria-label="ฟังคำ" style={{ display:"flex",alignItems:"center",gap:14,width:t ? "100%" : size,maxWidth:t ? 480 : size,margin:"2px auto 12px",padding:t ? "8px 16px 8px 8px" : 0,borderRadius:28,background:t ? T.card : "transparent",color:T.ink,border:t ? "2px solid #E3D9FF" : "none",boxShadow:t ? "0 4px 0 #E3D9FF" : "none",cursor:"pointer",textAlign:"left",fontFamily:HFONT }}>
     <span className="vp-3d" style={{ "--edge":T.primaryEdge,"--d":"5px",flex:"none",width:size,height:size,borderRadius:size/2,display:"flex",alignItems:"center",justifyContent:"center",background:T.primary,color:T.onPrimary,animation:pulse?"vpBounce 1.5s ease-in-out infinite":"none" }}>
       <svg width={size*0.46} height={size*0.46} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>

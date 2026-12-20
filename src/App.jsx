@@ -3731,9 +3731,9 @@ const DRESS_EMOJI = { SUNGLASSES:"🕶️", TSHIRT:"👕", SHORTS:"🩳", HAT:"�
 function DressPrompt({ w, onClick }) {
   const showTh = useContext(ThaiTextCtx);
   const longest = Math.max(4, ...w.word.split(/[\s-]+/).map(x => x.length));
-  const fs = `max(15px, min(34px, calc((min(100vw, 520px) - 18.75vh - 96px) / ${(longest * 0.74).toFixed(2)})))`;
+  const fs = `max(15px, min(34px, calc((min(100vw, 520px) - 15.75vh - 96px) / ${(longest * 0.74).toFixed(2)})))`;
   return <button onClick={onClick} aria-label="ฟังคำ" className="m3-press" style={{ display:"flex",alignItems:"center",gap:12,width:"100%",padding:8,marginBottom:10,borderRadius:28,background:T.card,border:`2px solid ${T.primaryC}`,cursor:"pointer",textAlign:"left" }}>
-    <PicBox w={w} h="min(25vh, 240px)" r={20} style={{ margin:0,flex:"none" }} />
+    <PicBox w={w} h="min(21vh, 240px)" r={20} style={{ margin:0,flex:"none" }} />
     <span style={{ flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:4 }}>
       <span className="vp-3d" style={{ "--edge":T.primaryEdge,"--d":"4px",width:52,height:52,borderRadius:26,display:"flex",alignItems:"center",justifyContent:"center",background:T.primary,color:T.onPrimary,marginBottom:4 }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
@@ -3779,7 +3779,7 @@ function DressGame({ words, speak, showToast, track, allWords, onBack }) {
               else { wrongs.current+=1; track.wrong(target); showToast("ลองอีก 🧥","warn"); setTimeout(()=>setPicked(null),700); }
             }} disabled={!!picked}
               style={{minHeight:56,borderRadius:18,padding:4,display:"flex",flexDirection:"column",alignItems:"stretch",gap:3,background:me&&o.ok?T.okC:me&&!o.ok?T.errorC:T.secondaryC,border:`2px solid ${me&&o.ok?T.ok:me&&!o.ok?T.error:T.outlineV}`,cursor:"pointer"}}>
-              <PicBox w={o.w} h="min(calc((100dvh - 25vh - 250px) / 2), calc((min(100vw, 520px) - 80px) * 0.667), 230px)" r={13} emojiSize={54} />
+              <PicBox w={o.w} h="min(calc((100dvh - 21vh - 250px) / 2), calc((min(100vw, 520px) - 80px) * 0.667), 230px)" r={13} emojiSize={54} />
               <span style={{fontSize:12,fontWeight:800,color:T.ink,lineHeight:1.15}}>{o.w.word}</span>
             </button>
           ); })}

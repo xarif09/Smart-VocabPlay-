@@ -3,10 +3,22 @@ import { useEffect, useRef, useState } from "react";
 import { Fl, fl, Hud, FloatText, shuffle, StartCard } from "./kit.jsx";
 
 const SESSION = 300;
+// นักแสดงของแต่ละคำกริยา: ใช้เฉพาะคำที่มีตัวการ์ตูน "กำลังทำท่านั้น" ชัดเจน (ไม่ใช้สิ่งของ/สัญลักษณ์แทนท่าทาง)
+const ACTOR = { RUN:"🏃", WALK:"🚶", SLEEP:"🛌", SING:"🧑‍🎤", DANCE:"💃", SWIM:"🏊", CLIMB:"🧗", STAND:"🧍", LAUGH:"😂", CRY:"😭", SMILE:"😊", JUMP:"🤸", RIDE:"🚴",
+  COOK:"🧑‍🍳", TEACH:"🧑‍🏫", SHOWER:"🛀", COMB:"💇", WAVE:"👋", ASK:"🙋", THINK:"🤔", WRITE:"✍️", DRAW:"🧑‍🎨", FIX:"🧑‍🔧", FLY:"🦸", SIT:"🧘", PLAY:"⛹️",
+  LOVE:"🥰", LIKE:"👍", STOP:"✋", PLANT:"🧑‍🌾", BUILD:"👷" };
+// ท่าที่หน้าตาคล้ายกัน ไม่เอามาเป็นตัวหลอกของกันและกัน
+const ALIKE = [["LAUGH","SMILE","LOVE"], ["WAVE","STOP","LIKE","ASK"], ["RUN","PLAY","WALK"], ["DRAW","WRITE"], ["FIX","BUILD","PLANT"]];
+const alike = (a, b) => ALIKE.some(g => g.includes(a) && g.includes(b));
+const actorOf = w => ACTOR[w.word] || w.emoji;
 
 export default function Action2D({ words, track, sfx, Prompt, ui }) {
   const pool = useRef(null);
-  if (!pool.current) { const cnt = {}; words.forEach(w => { cnt[w.emoji] = (cnt[w.emoji] || 0) + 1; }); pool.current = words.filter(w => fl(w.emoji) && cnt[w.emoji] === 1); }
+  if (!pool.current) {
+    const act = words.filter(w => ACTOR[w.word] && fl(ACTOR[w.word]));
+    if (act.length >= 8) pool.current = act;
+    else { const cnt = {}; words.forEach(w => { cnt[w.emoji] = (cnt[w.emoji] || 0) + 1; }); pool.current = words.filter(w => fl(actorOf(w)) && (ACTOR[w.word] || cnt[w.emoji] === 1)); }
+  }
   const [phase, setPhase] = useState("start");
   const [round, setRound] = useState(null);   // { target, actors:[{w,state}] }
   const [score, setScore] = useState(0);
@@ -21,7 +33,7 @@ export default function Action2D({ words, track, sfx, Prompt, ui }) {
   const newRound = speakNow => {
     if (!queue.current.length) queue.current = shuffle(pool.current);
     const target = queue.current.pop();
-    const others = shuffle(pool.current.filter(w => w.id !== target.id)).slice(0, 3);
+    const others = shuffle(pool.current.filter(w => w.id !== target.id && !alike(w.word, target.word))).slice(0, 3);
     S.current.wrong = false; S.current.busy = false;
     setRound({ target, actors: shuffle([target, ...others]).map(w => ({ w, state: null })) });
     if (speakNow) ui.say(target);
@@ -73,7 +85,7 @@ export default function Action2D({ words, track, sfx, Prompt, ui }) {
 
         {phase === "play" && round && <>
           <Hud time={left} score={score} onStop={finish} tokens={ui.tokens} />
-          <div style={{ position:"absolute", left:"10%", right:"10%", top:"12%", bottom:"5%", display:"grid", gridTemplateColumns:"1fr 1fr", gridTemplateRows:"1fr 1fr", gap:"4%", zIndex:2 }}>
+          <div style={{ position:"absolute", left:"5%", right:"5%", top:"12%", bottom:"4%", display:"grid", gridTemplateColumns:"1fr 1fr", gridTemplateRows:"1fr 1fr", gap:"2%", zIndex:2 }}>
             {round.actors.map((a, i) => <button key={a.w.id} onClick={e => tap(a, e)} aria-label={a.w.word} style={{ position:"relative", border:"none", padding:0, cursor:"pointer", borderRadius:24,
               background: a.state === "ok" ? "radial-gradient(ellipse at 50% 85%, #fff59d 0%, #ffe08288 40%, transparent 70%)" : "radial-gradient(ellipse at 50% 85%, #fffde788 0%, #fff3e033 40%, transparent 70%)",
               outline: a.state === "ok" ? "4px solid #58CC02" : a.state === "no" ? "4px solid #FF4B4B" : "none", outlineOffset:-4, opacity: a.state === "no" ? .55 : 1,
@@ -82,8 +94,8 @@ export default function Action2D({ words, track, sfx, Prompt, ui }) {
               <div style={{ position:"absolute", left:"15%", right:"15%", top:0, bottom:"8%", background:"linear-gradient(180deg, rgba(255,255,220,.0), rgba(255,255,220,.22))", clipPath:"polygon(40% 0, 60% 0, 100% 100%, 0 100%)" }} />
               {/* แท่นยืน */}
               <div style={{ position:"absolute", left:"14%", right:"14%", bottom:"4%", height:"12%", borderRadius:"50%", background:"linear-gradient(180deg,#ffca28,#ff8f00)", boxShadow:"0 4px 0 #c56000" }} />
-              <div style={{ position:"absolute", left:"50%", bottom:"9%", width:"72%", aspectRatio:"1", transform:"translateX(-50%)", animation:`vp2dBob ${1.8 + i * 0.3}s ease-in-out infinite` }}>
-                <Fl e={a.w.emoji} size="100%" style={{ width:"100%", height:"100%", filter:"drop-shadow(0 8px 6px rgba(0,0,0,.35))" }} alt={a.w.word} />
+              <div style={{ position:"absolute", left:"50%", bottom:"8%", height:"min(86%, 60vw)", aspectRatio:"1", maxWidth:"98%", transform:"translateX(-50%)", animation:`vp2dBob ${1.8 + i * 0.3}s ease-in-out infinite` }}>
+                <Fl e={actorOf(a.w)} size="100%" style={{ width:"100%", height:"100%", objectPosition:"50% 100%", filter:"drop-shadow(0 8px 6px rgba(0,0,0,.35))" }} alt={a.w.word} />
               </div>
             </button>)}
           </div>

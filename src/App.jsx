@@ -3567,59 +3567,62 @@ function MatchGame({ words, speak, showToast, track, onBack }) {
 // ═══════════════════════════════════════════════════════
 // COLOR MIX — 5 รอบ
 // ═══════════════════════════════════════════════════════
-function ColorMixGame({ words, speak, showToast, track }) {
-  const MAX=5;
-  const REC={PURPLE:{mix:["RED","BLUE"],th:"สีม่วง"},GREEN:{mix:["BLUE","YELLOW"],th:"สีเขียว"},ORANGE:{mix:["RED","YELLOW"],th:"สีส้ม"}};
-  const TG=Object.keys(REC);
+// สีจริงของหยดสี (เป็นเนื้อหาของเกม ไม่ใช่สี UI)
+const MIX_HEX = { RED:"#ef4444", BLUE:"#2563eb", YELLOW:"#facc15", WHITE:"#ffffff", BLACK:"#1f2937", PURPLE:"#9333ea", GREEN:"#22c55e", ORANGE:"#f97316", PINK:"#f9a8d4", GRAY:"#9ca3af" };
+const MIX_REC = { PURPLE:["RED","BLUE"], GREEN:["BLUE","YELLOW"], ORANGE:["RED","YELLOW"], PINK:["RED","WHITE"], GRAY:["BLACK","WHITE"] };
+function PaintBlob({ c, size = "100%", empty }) {
+  // หยดสีมันวาว · empty = หยดว่างรอผสม
+  return <span style={{ display:"block",width:size,aspectRatio:"1",borderRadius:"46% 54% 52% 48% / 55% 47% 53% 45%",boxSizing:"border-box",
+    background:empty ? "transparent" : `radial-gradient(circle at 32% 26%, rgba(255,255,255,.75) 0 7%, rgba(255,255,255,0) 26%), ${c}`,
+    border:empty ? `3px dashed ${T.outline}` : `3px solid ${T.outlineV}`,boxShadow:empty ? "none" : "inset 0 -10px 16px rgba(0,0,0,.16)" }} />;
+}
+function ColorMixGame({ words, speak, showToast, track, onBack }) {
+  const [{ byWord, targets, bases }]=useState(()=>{   // สุ่มโจทย์ครั้งเดียวตอนเริ่มเกม
+    const byWord={}; words.forEach(w=>{ if(MIX_HEX[w.word]&&!byWord[w.word]) byWord[w.word]=w; });
+    const targets=shuffle(Object.keys(MIX_REC).filter(t=>byWord[t]&&MIX_REC[t].every(b=>byWord[b])));
+    const bases=["RED","YELLOW","BLUE","WHITE","BLACK"].filter(b=>byWord[b]&&targets.some(t=>MIX_REC[t].includes(b))).map(b=>byWord[b]);
+    return { byWord, targets, bases };
+  });
+  const MAX=targets.length;
   const [round,setRound]=useState(1);
-  const [tg,setTg]=useState(TG[0]);
   const [picked,setPicked]=useState([]);
   const [score,setScore]=useState(0);
-  useEffect(()=>{
-    const t=TG[Math.floor(Math.random()*TG.length)];
-    setTg(t);setPicked([]);
-    const tw=words.find(w=>w.word===t); if(tw) speak(tw.word,tw.meaning);
-  },[round]);
-  const tw=words.find(w=>w.word===tg);
-  const bases=words.filter(w=>["RED","BLUE","YELLOW"].includes(w.word));
+  const [done,setDone]=useState(false);
+  const wrongs=useRef(0);
+  const tg=targets[round-1], tw=byWord[tg];
+  useEffect(()=>{ setPicked([]); setDone(false); if(tw) speak(tw.word,tw.meaning); },[round]); // eslint-disable-line
+  if(!MAX) return <NoWords onBack={onBack} />;
   return (
     <GameCard>
       <Bar left={`รอบ ${round}/${MAX}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <p style={{textAlign:"center",fontSize:12,color:T.ink2,margin:"0 0 10px"}}>ผสม 2 สีให้ได้สีเป้าหมาย</p>
-        <div style={{background:T.surfHigh,borderRadius:16,padding:"12px",textAlign:"center",marginBottom:10}}>
-          <div style={{fontSize:11,color:T.ink3,marginBottom:6}}>เป้าหมาย</div>
-          {tw && <PicBox w={tw} h="min(31vh, 290px)" />}
-          <div style={{fontWeight:800,fontSize:17,color:T.ink}}>{tg}</div>
-          <div style={{fontSize:12,color:T.ink2}}>{tw?.meaning}</div>
+        <SoundPrompt size={56} w={tw} sub={`${tw.meaning} · ผสม 2 สี`} onClick={()=>speak(tw.word,tw.meaning)} />
+        <div style={{background:T.surfHigh,borderRadius:24,padding:"14px 10px",display:"grid",gridTemplateColumns:"1fr auto 1fr auto 1.25fr",alignItems:"center",gap:6,marginBottom:12}}>
+          <PaintBlob c={picked[0]&&MIX_HEX[picked[0].word]} empty={!picked[0]} />
+          <span style={{fontWeight:800,fontSize:26,color:T.ink2}}>+</span>
+          <PaintBlob c={picked[1]&&MIX_HEX[picked[1].word]} empty={!picked[1]} />
+          <span style={{fontWeight:800,fontSize:26,color:T.ink2}}>=</span>
+          <span style={{position:"relative",display:"block"}}>
+            <PaintBlob c={MIX_HEX[tg]} />
+            {done && <span style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:40}}>✨</span>}
+          </span>
         </div>
-        <div style={{background:T.primaryC,borderRadius:16,minHeight:68,padding:"10px",display:"flex",alignItems:"center",justifyContent:"center",gap:10,marginBottom:10}}>
-          {picked.length===0?<span style={{color:T.ink3,fontSize:12}}>เลือก 2 สีด้านล่าง</span>
-            :picked.map((p,i)=>(
-              <div key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
-                {i>0&&<span style={{position:"absolute",marginLeft:-26,fontWeight:800,color:T.ink2,fontSize:18}}>+</span>}
-                <span style={{fontSize:36}}>{p.emoji}</span>
-                <span style={{fontSize:10,fontWeight:700}}>{p.word}</span>
-              </div>
-            ))
-          }
-        </div>
-        <div style={{display:"flex",justifyContent:"center",gap:6,margin:"0 -6px"}}>
-          {bases.map(w=>(
-            <button key={w.id} onClick={()=>{
-              if(picked.length>=2||picked.find(p=>p.id===w.id)) return;
+        <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:8}}>
+          {bases.map(w=>{ const used=!!picked.find(p=>p.id===w.id); return (
+            <button key={w.id} aria-label={w.word} onClick={e=>{
+              if(done||picked.length>=2||used) return;
               const np=[...picked,w]; setPicked(np); speak(w.word,w.meaning);
               if(np.length===2){
-                const r=REC[tg].mix.sort().join(","); const g=np.map(x=>x.word).sort().join(",");
-                if(r===g){ track.correct(tw); setScore(s=>s+1); showToast(`✨ ${tg}=${REC[tg].th}`); if(round>=MAX) setTimeout(()=>track.finish(score+1,MAX),700); else setTimeout(()=>setRound(rd=>rd+1),900); }
-                else { track.wrong(tw); showToast("ลองอีก 🎨","warn"); setTimeout(()=>setPicked([]),600); }
+                const ok=[...MIX_REC[tg]].sort().join(",")===np.map(x=>x.word).sort().join(",");
+                if(ok){ setDone(true); track.correct(tw,e); setScore(s=>s+1); if(round>=MAX) afterSpeech(()=>track.finish(score+1,MAX,{ stars: starsByWrong(wrongs.current) }),900); else afterSpeech(()=>setRound(rd=>rd+1),900); }
+                else { wrongs.current+=1; track.wrong(tw); showToast("ลองอีก 🎨","warn"); setTimeout(()=>setPicked([]),800); }
               } else sfx.tap();
-            }} disabled={picked.length>=2||!!picked.find(p=>p.id===w.id)}
-              style={{flex:1,display:"flex",flexDirection:"column",alignItems:"stretch",gap:4,background:T.card,border:"none",borderRadius:18,padding:0,cursor:"pointer",opacity:picked.find(p=>p.id===w.id)?0.3:1}}>
-              <PicBox w={w} h="min(15vh, 130px)" r={16} />
-              <span style={{fontSize:13,fontWeight:800,color:T.ink}}>{w.word}</span>
+            }} disabled={done||picked.length>=2||used}
+              style={{flex:"0 0 calc(33.33% - 6px)",maxWidth:"min(150px, 17vh)",display:"flex",flexDirection:"column",alignItems:"center",gap:4,background:T.card,border:`2px solid ${T.outlineV}`,borderRadius:22,padding:"8px 6px 6px",minHeight:56,cursor:"pointer",opacity:used?0.35:1}}>
+              <PaintBlob c={MIX_HEX[w.word]} size="86%" />
+              <span style={{fontSize:14,fontWeight:800,color:T.ink,lineHeight:1.1}}>{w.word}</span>
             </button>
-          ))}
+          ); })}
         </div>
       </div>
     </GameCard>
@@ -3672,35 +3675,40 @@ function CountGame({ words, speak, showToast, track, allWords }) {
 // ═══════════════════════════════════════════════════════
 // BODY DOCTOR — 8 รอบ
 // ═══════════════════════════════════════════════════════
+// คำในหมวดร่างกายที่ "แตะ" ไม่ได้ (อวัยวะภายใน อาการป่วย ของใช้) ไม่เอามาเป็นโจทย์ Touch the …
+const BODY_NO_TOUCH = new Set(["BLOOD","SKULL","SKELETON","BRAIN","HEART","LUNGS","RIBS","SPINE","VEIN","BONE","SKIN","MUSCLE","GUMS","SWEAT","TEARS","SCAR","BRUISE","FRECKLES","DIMPLE","PONYTAIL","BRAID","BEARD","MUSTACHE","FINGERPRINT","FOOTPRINT","BELLY BUTTON","ARMPIT","NOSTRIL","EYELASH","THROAT","BODY","HEADACHE","TOOTHACHE","STOMACHACHE","FEVER","COUGH","BANDAGE","MEDICINE"]);
+// ส่วนที่อยู่ติดกัน/รูปคล้ายกัน ไม่เอามาเป็นตัวหลอกของกันและกัน
+const BODY_ALIKE = [["TOOTH","TEETH","MOUTH","JAW","TONGUE"],["FOOT","HEEL","ANKLE"],["HAND","PALM","FIST","FINGER","PINKY","NAIL","KNUCKLE"],["LEG","KNEE","THIGH"],["EYE","EYEBROW"],["FACE","HEAD","CHEEK","FOREHEAD","HAIR"],["STOMACH","WAIST","HIP","CHEST","BACK"],["NECK","SHOULDER"],["ARM","SHOULDER"]];
+const bodyAlike = (a, b) => BODY_ALIKE.some(g => g.includes(a) && g.includes(b));
 function BodyDoctorGame({ words, speak, showToast, track }) {
   const MAX=8;
+  const [pool]=useState(()=>{ const p=words.filter(w=>!BODY_NO_TOUCH.has(w.word)); const pic=p.filter(w=>w.img||wordImageUrl(w)||imageTitleOf(w)||conceptFor(w)); return pic.length>=8?pic:p.length>=4?p:words; });
+  const queue=useRef([]);
   const [round,setRound]=useState(1);
   const [target,setTarget]=useState(null);
   const [score,setScore]=useState(0);
   const [fb,setFb]=useState(null);
   const wrongs=useRef(0);
   const [bodyOpts, setBodyOpts] = useState([]);
-  useEffect(()=>{const t=words[Math.floor(Math.random()*words.length)];setTarget(t);setFb(null);if(t){setBodyOpts(shuffle([t,...shuffle(words.filter(x=>x.id!==t.id)).slice(0,3)]));speak(`Touch the ${t.word}`,`แตะที่ ${t.meaning}`);}},[round]);
+  const say=t=>speak(`Touch the ${t.word}`,`แตะที่ ${t.meaning}`);
+  useEffect(()=>{
+    if(!queue.current.length) queue.current=shuffle(pool);
+    const t=queue.current.pop();setTarget(t);setFb(null);
+    if(t){ let o=shuffle(pool.filter(x=>x.id!==t.id&&!bodyAlike(x.word,t.word))).slice(0,3); if(o.length<3) o=shuffle(pool.filter(x=>x.id!==t.id)).slice(0,3); setBodyOpts(shuffle([t,...o])); say(t); }
+  },[round]); // eslint-disable-line
   return (
     <GameCard>
       <Bar left={`รอบ ${round}/${MAX}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <div style={{textAlign:"center",marginBottom:10}}>
-          <div style={{display:"inline-flex",alignItems:"center",gap:6,background:T.tertiaryC,borderRadius:999,padding:"6px 14px",marginBottom:4}}>
-            <span>🔊</span><span style={{fontWeight:800,fontSize:16,color:T.onTertiaryC}}>Touch the {target?.word}!</span>
-          </div>
-          <br/>
-          <button onClick={()=>target&&speak(`Touch the ${target.word}`,`แตะที่ ${target.meaning}`)} style={{fontSize:12,color:T.primary,fontWeight:700,background:"none",border:"none",cursor:"pointer",minHeight:44,padding:"0 14px"}}>🔊 ฟังอีกครั้ง</button>
-        </div>
+        {target && <SoundPrompt size={56} w={target} sub={`แตะที่ ${target.meaning}`} onClick={()=>say(target)} />}
         <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
           {bodyOpts.map(w=>(
-            <button key={w.id} onClick={()=>{
+            <button key={w.id} aria-label={w.word} onClick={e=>{
               if(!target||fb) return;
-              if(w.id===target.id){ track.correct(w); setScore(s=>s+1); setFb("ok"); speak(w.word,w.meaning); if(round>=MAX) afterSpeech(()=>track.finish(score+1,MAX,{ stars: starsByWrong(wrongs.current) }),800); else afterSpeech(()=>setRound(r=>r+1),800); }
+              if(w.id===target.id){ track.correct(w,e); setScore(s=>s+1); setFb("ok"); speak(w.word,w.meaning); if(round>=MAX) afterSpeech(()=>track.finish(score+1,MAX,{ stars: starsByWrong(wrongs.current) }),800); else afterSpeech(()=>setRound(r=>r+1),800); }
               else { wrongs.current+=1; track.wrong(target); setFb("no"); showToast("ลองอีก 🩺","warn"); setTimeout(()=>setFb(null),500); }
-            }} style={{background:fb==="ok"&&w.id===target?.id?T.okC:T.tertiaryC,border:`2px solid ${fb==="ok"&&w.id===target?.id?T.ok:T.tertiaryC}`,borderRadius:18,padding:5,minHeight:60,display:"flex",flexDirection:"column",alignItems:"stretch",gap:4,cursor:"pointer",opacity:fb==="no"&&w.id!==target?.id?0.5:1}}>
+            }} style={{background:fb==="ok"&&w.id===target?.id?T.okC:T.tertiaryC,border:`2px solid ${fb==="ok"&&w.id===target?.id?T.ok:T.tertiaryC}`,borderRadius:18,padding:5,minHeight:60,display:"flex",flexDirection:"column",alignItems:"stretch",cursor:"pointer",opacity:fb==="no"&&w.id!==target?.id?0.5:1}}>
               <PicBox w={w} h="auto" r={14} style={TILE34} />
-              <span style={{fontWeight:800,fontSize:13,color:T.ink}}>{w.word}</span>
             </button>
           ))}
         </div>
@@ -3712,43 +3720,69 @@ function BodyDoctorGame({ words, speak, showToast, track }) {
 // ═══════════════════════════════════════════════════════
 // DRESS UP — 6 รอบ
 // ═══════════════════════════════════════════════════════
-function DressGame({ words, speak, showToast, track }) {
+// อากาศแต่ละแบบ → ของที่ควรใส่ (ok) และของที่ไม่เหมาะแน่ๆ (no) · อากาศก้ำกึ่ง (เมฆ หมอก รุ้ง) ไม่เอามาถาม
+const DRESS_KIND = {
+  hot:  { words:["SUN","HOT","SUNNY","SUMMER","HEAT WAVE","HOT SEASON","SUNSHINE"], ok:["SUNGLASSES","TSHIRT","SHORTS","HAT","SANDALS"], no:["SCARF","GLOVES","JACKET","UMBRELLA","BOOTS"] },
+  rain: { words:["RAIN","STORM","DRIZZLE","STORMY","MONSOON","RAINY SEASON","THUNDERSTORM","HEAVY RAIN"], ok:["UMBRELLA","BOOTS","JACKET"], no:["SUNGLASSES","SHORTS","SANDALS","SCARF","GLOVES"] },
+  cold: { words:["SNOW","COLD","SNOWY","FREEZING","BLIZZARD","COOL SEASON"], ok:["SCARF","GLOVES","JACKET"], no:["SUNGLASSES","SHORTS","SANDALS","TSHIRT"] },
+};
+const DRESS_EMOJI = { SUNGLASSES:"🕶️", TSHIRT:"👕", SHORTS:"🩳", HAT:"🧢", SANDALS:"👡", SCARF:"🧣", GLOVES:"🧤", JACKET:"🧥", UMBRELLA:"☂️", BOOTS:"👢" };
+// โจทย์ของ Dress Up: รูปอากาศ 3:4 + ปุ่มลำโพง + คำ + คำแปล ในแถวเดียว (แตะทั้งแถบเพื่อฟังซ้ำ)
+function DressPrompt({ w, onClick }) {
+  const showTh = useContext(ThaiTextCtx);
+  const longest = Math.max(4, ...w.word.split(/[\s-]+/).map(x => x.length));
+  const fs = `max(15px, min(34px, calc((min(100vw, 520px) - 18.75vh - 96px) / ${(longest * 0.74).toFixed(2)})))`;
+  return <button onClick={onClick} aria-label="ฟังคำ" className="m3-press" style={{ display:"flex",alignItems:"center",gap:12,width:"100%",padding:8,marginBottom:10,borderRadius:28,background:T.card,border:`2px solid ${T.primaryC}`,cursor:"pointer",textAlign:"left" }}>
+    <PicBox w={w} h="min(25vh, 240px)" r={20} style={{ margin:0,flex:"none" }} />
+    <span style={{ flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:4 }}>
+      <span className="vp-3d" style={{ "--edge":T.primaryEdge,"--d":"4px",width:52,height:52,borderRadius:26,display:"flex",alignItems:"center",justifyContent:"center",background:T.primary,color:T.onPrimary,marginBottom:4 }}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>
+      </span>
+      <span style={{ fontFamily:WFONT,fontWeight:700,fontSize:fs,lineHeight:1.05,letterSpacing:.5,color:T.ink }}>{w.word}</span>
+      {showTh && <span style={{ fontSize:15,fontWeight:500,color:T.ink2,fontFamily:FONT }}>{w.meaning}</span>}
+      <span style={{ fontSize:13,fontWeight:600,color:T.ink3,fontFamily:FONT }}>ใส่อะไรดี?</span>
+    </span>
+  </button>;
+}
+const dressKind = w => Object.values(DRESS_KIND).find(k => k.words.includes(w.word));
+function DressGame({ words, speak, showToast, track, allWords, onBack }) {
   const MAX=6;
-  const ALL=["☂️","🧥","🧣","🧤","👕","🩳","🕶️","🥾","👖","🧢"];
-  const CLOTH={"☂️":"UMBRELLA","🧥":"JACKET","🧣":"SCARF","🧤":"GLOVES","👕":"TSHIRT","🩳":"SHORTS","🕶️":"SUNGLASSES","🥾":"BOOTS","👖":"PANTS","🧢":"HAT"};
-  const clothW = e => ({ cat:"clothes", word:CLOTH[e]||"", emoji:e });
+  const [pool]=useState(()=>{ const p=words.filter(dressKind); return p.length>=3?p:[]; });
+  const cloth=useMemo(()=>{ const m={}; (allWords||[]).forEach(w=>{ if(w.cat==="clothes"&&DRESS_EMOJI[w.word]&&!m[w.word]) m[w.word]=w; }); return n=>m[n]||{ id:"dress-"+n, cat:"clothes", word:n, meaning:"", emoji:DRESS_EMOJI[n] }; },[allWords]);
+  const queue=useRef([]);
   const [round,setRound]=useState(1);
   const [target,setTarget]=useState(null);
   const [opts,setOpts]=useState([]);
   const [score,setScore]=useState(0);
   const [picked,setPicked]=useState(null);
   const wrongs=useRef(0);
+  const say=t=>speak(`It's ${t.word}!`,`อากาศ ${t.meaning}`);
   useEffect(()=>{
-    const t=words[Math.floor(Math.random()*words.length)];setTarget(t);setPicked(null);
-    if(t){const c=(t.wear||[]).slice(0,2);const w=ALL.filter(x=>!c.includes(x));setOpts(shuffle([...c.map(e=>({e,ok:true})),...shuffle(w).slice(0,2).map(e=>({e,ok:false}))]));speak(`It's ${t.word}!`,`อากาศ ${t.meaning}`);}
-  },[round]);
+    if(!pool.length) return;
+    if(!queue.current.length) queue.current=shuffle(pool);
+    const t=queue.current.pop();setTarget(t);setPicked(null);
+    const k=dressKind(t);
+    setOpts(shuffle([...shuffle(k.ok).slice(0,2).map(n=>({w:cloth(n),ok:true})),...shuffle(k.no).slice(0,2).map(n=>({w:cloth(n),ok:false}))]));
+    say(t);
+  },[round]); // eslint-disable-line
+  if(!pool.length) return <NoWords onBack={onBack} />;
   return (
     <GameCard>
       <Bar left={`รอบ ${round}/${MAX}`} right={`⭐${score}`} />
       <div style={GS.body}>
-        <p style={{textAlign:"center",fontSize:12,color:T.ink2,margin:"0 0 10px"}}>เลือกเสื้อผ้าให้เหมาะกับอากาศ</p>
-        <div style={{background:T.secondaryC,borderRadius:16,padding:"14px",textAlign:"center",marginBottom:12}}>
-          {target && <PicBox w={target} h="min(31vh, 290px)" />}
-          <div style={{fontWeight:800,fontSize:18,color:T.ink,marginTop:6}}>{target?.word}</div>
-          <div style={{fontSize:12,color:T.ink2}}>{target?.meaning}</div>
-        </div>
+        {target && <DressPrompt w={target} onClick={()=>say(target)} />}
         <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
-          {opts.map((o,i)=>(
-            <button key={i} onClick={()=>{
-              if(picked)return; setPicked(o.e);
-              if(o.ok){ track.correct(target); setScore(s=>s+1); showToast("👏 เก่ง!"); if(round>=MAX) setTimeout(()=>track.finish(score+1,MAX,{ stars: starsByWrong(wrongs.current) }),800); else setTimeout(()=>setRound(r=>r+1),800); }
-              else { wrongs.current+=1; track.wrong(target); showToast("ลองอีก 🧥","warn"); setTimeout(()=>setPicked(null),500); }
+          {opts.map(o=>{ const me=picked===o.w.word; return (
+            <button key={o.w.word} aria-label={o.w.word} onClick={e=>{
+              if(picked)return; setPicked(o.w.word); speak(o.w.word,o.w.meaning);
+              if(o.ok){ track.correct(target,e); setScore(s=>s+1); if(round>=MAX) afterSpeech(()=>track.finish(score+1,MAX,{ stars: starsByWrong(wrongs.current) }),800); else afterSpeech(()=>setRound(r=>r+1),800); }
+              else { wrongs.current+=1; track.wrong(target); showToast("ลองอีก 🧥","warn"); setTimeout(()=>setPicked(null),700); }
             }} disabled={!!picked}
-              style={{minHeight:56,borderRadius:18,padding:5,fontSize:30,display:"flex",flexDirection:"column",alignItems:"stretch",justifyContent:"center",gap:4,background:picked===o.e&&o.ok?T.okC:picked===o.e&&!o.ok?T.errorC:T.secondaryC,border:`2px solid ${picked===o.e&&o.ok?T.ok:picked===o.e&&!o.ok?T.error:T.outlineV}`,cursor:"pointer"}}>
-              <PicBox w={clothW(o.e)} h="min(17vh, 150px)" r={14} emojiSize={54} />
-              <span style={{fontSize:12,fontWeight:800,color:T.ink}}>{CLOTH[o.e]}</span>
+              style={{minHeight:56,borderRadius:18,padding:4,display:"flex",flexDirection:"column",alignItems:"stretch",gap:3,background:me&&o.ok?T.okC:me&&!o.ok?T.errorC:T.secondaryC,border:`2px solid ${me&&o.ok?T.ok:me&&!o.ok?T.error:T.outlineV}`,cursor:"pointer"}}>
+              <PicBox w={o.w} h="min(calc((100dvh - 25vh - 250px) / 2), calc((min(100vw, 520px) - 80px) * 0.667), 230px)" r={13} emojiSize={54} />
+              <span style={{fontSize:12,fontWeight:800,color:T.ink,lineHeight:1.15}}>{o.w.word}</span>
             </button>
-          ))}
+          ); })}
         </div>
       </div>
     </GameCard>

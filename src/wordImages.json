@@ -525,11 +525,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Combat-de-phelsumes-sur-un-bananier.JPG"
  },
  "animals|GIRAFFE": {
-  "author": "Luca Galuzzi ( Lucag )",
   "file": "w/animals__giraffe.jpg",
-  "license": "CC BY-SA 2.5",
-  "score": 1.172,
-  "src": "https://commons.wikimedia.org/wiki/File:Giraffe_Ithala_KZN_South_Africa_Luca_Galuzzi_2004.JPG"
+  "src": "https://commons.wikimedia.org/wiki/File:Giraffe_standing_in_grass_-_DPLA_-_c15db26d625323f71f0e39a086fa5cf3.jpg",
+  "author": "Garst, Warren, 1922-2016, photographer",
+  "license": "CC BY-SA 4.0",
+  "score": 1.0
  },
  "animals|GOAT": {
   "author": "Wilfredor",
@@ -8141,11 +8141,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:NASA,_Air_Force,_and_Industry_Team_Up_to_Improve_Flying_Safety_(EC01-0325-1).jpg"
  },
  "vehicles|AMBULANCE": {
-  "author": "Fbo194",
   "file": "w/vehicles__ambulance.jpg",
-  "license": "CC BY-SA 4.0",
-  "score": 1.18,
-  "src": "https://commons.wikimedia.org/wiki/File:British_Red_Cross_(BRC)_Rapid_Response_Vehicle_(RRV)_Ambulance_1.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_Ambulance_front_view.JPG",
+  "author": "Ominae",
+  "license": "CC BY-SA 3.0",
+  "score": 0.964
  },
  "vehicles|BIKE": {
   "author": "齐健 from Peking, People's Republic of China",
@@ -8386,11 +8386,11 @@
   "src": "https://commons.wikimedia.org/wiki/File:Deutscher_Weihnachtsmarkt_2024,_Goethe-Institut_Bangkok_Thailand_12.jpg"
  },
  "vehicles|PADDLE BOAT": {
-  "author": "Dietmar Rabich",
   "file": "w/vehicles__paddle-boat.jpg",
-  "license": "CC BY-SA 4.0",
-  "score": 0.797,
-  "src": "https://commons.wikimedia.org/wiki/File:Heringsdorf,_Usedom,_Tretboote_am_Strand_--_2010_--_2619.jpg"
+  "src": "https://commons.wikimedia.org/wiki/File:%C5%8Chori_Park_The_swanboats_on_%C5%8Chori_Ike_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260807_150518.jpg",
+  "author": "Hirho",
+  "license": "CC BY 4.0",
+  "score": 1.0
  },
  "vehicles|PICKUP TRUCK": {
   "author": "Mr.choppers",

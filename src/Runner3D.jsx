@@ -746,7 +746,7 @@ export default function Runner3D({ words, speak, track, catId, sfx, Prompt, ui }
         @keyframes r3dBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
         @keyframes r3dBanner{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.12);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}`}</style>
       {hud.target && hud.on && <Prompt w={hud.target} onClick={() => ui.say(hud.target)} />}
-      <div style={{ position:"relative", height:playing ? "min(760px, max(60vh, calc(100dvh - 280px)))" : "min(66vh, 620px)", borderRadius:28, overflow:"hidden", background:"#000" }}>
+      <div style={{ position:"relative", height:playing ? "min(760px, max(300px, calc(100dvh - 304px)))" : "min(66vh, 620px)", borderRadius:28, overflow:"hidden", background:"#000" }}>
         <div ref={host} data-runner3d style={{ position:"absolute", inset:0 }} />
         <div style={{ position:"absolute", inset:0, pointerEvents:"none", background:"radial-gradient(circle, transparent 55%, rgba(0,0,0,.28))" }} />
         <div style={{ position:"absolute", inset:0, pointerEvents:"none", background:"radial-gradient(circle, transparent 40%, rgba(239,68,68,.75))", opacity:"var(--flash, 0)" }} />

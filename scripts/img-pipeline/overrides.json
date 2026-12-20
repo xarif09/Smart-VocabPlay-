@@ -854,7 +854,7 @@
   "file": "File:Common seal (Phoca vitulina) 2.jpg"
  },
  "animals|GIRAFFE": {
-  "file": "File:Giraffe Ithala KZN South Africa Luca Galuzzi 2004.JPG"
+  "file": "File:Giraffe standing in grass - DPLA - c15db26d625323f71f0e39a086fa5cf3.jpg"
  },
  "animals|CHEETAH": {
   "file": "File:Male cheetah facing left in South Africa.jpg"
@@ -2397,5 +2397,11 @@
   "exclude": [
    "File:Ferrara fire engine ladder truck (extended) downtown St. Johnsbury VT April 2019.jpg"
   ]
+ },
+ "vehicles|AMBULANCE": {
+  "file": "File:Toyota Hiace Ambulance front view.JPG"
+ },
+ "vehicles|PADDLE BOAT": {
+  "file": "File:Ōhori Park The swanboats on Ōhori Ike Ōhorikōen Chūō-ku Fukuoka 20260807 150518.jpg"
  }
 }

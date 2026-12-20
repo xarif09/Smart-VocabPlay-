@@ -1,0 +1,936 @@
+{
+"vehicles|AIRPLANE": [
+"airliner front view",
+"airliner taking off"
+],
+"vehicles|PLANE": [
+"airliner front view",
+"small airplane"
+],
+"vehicles|JET": [
+"jet aircraft front view",
+"fighter jet taking off"
+],
+"vehicles|HELICOPTER": [
+"helicopter front view",
+"helicopter hovering"
+],
+"vehicles|HELMET": [
+"bicycle helmet white background",
+"child bicycle helmet"
+],
+"vehicles|WHEEL": [
+"car wheel",
+"car wheel tire"
+],
+"vehicles|WHEELCHAIR": [
+"wheelchair white background",
+"wheelchair isolated"
+],
+"vehicles|STROLLER": [
+"baby stroller white background",
+"baby stroller"
+],
+"vehicles|ENGINE": [
+"car engine",
+"engine motor"
+],
+"vehicles|SHIP": [
+"cruise ship bow front view",
+"ship bow"
+],
+"vehicles|SUBMARINE": [
+"submarine bow front view",
+"yellow submarine tourist"
+],
+"vehicles|CANOE": [
+"canoe on water front",
+"canoe upright"
+],
+"vehicles|SPEEDBOAT": [
+"speedboat front view",
+"motorboat bow"
+],
+"vehicles|PADDLE BOAT": [
+"pedal boat swan",
+"paddle boat front"
+],
+"vehicles|LONGTAIL BOAT": [
+"longtail boat Thailand",
+"longtail boat front"
+],
+"vehicles|SKYTRAIN": [
+"BTS Skytrain train front",
+"Bangkok BTS train"
+],
+"vehicles|SONGTHAEW": [
+"songthaew",
+"songthaew Thailand front"
+],
+"vehicles|TUK-TUK": [
+"tuk-tuk front view",
+"auto rickshaw front"
+],
+"vehicles|ICE CREAM TRUCK": [
+"ice cream van front",
+"ice cream truck"
+],
+"vehicles|RACE CAR": [
+"race car front view",
+"formula car front"
+],
+"toys|BALLOON ANIMAL": [
+"balloon dog",
+"balloon animal"
+],
+"toys|BOARD GAME": [
+"board game children playing",
+"board game box"
+],
+"toys|DOCTOR KIT": [
+"toy doctor kit",
+"toy stethoscope"
+],
+"toys|DOMINOES": [
+"dominoes stack",
+"domino tiles"
+],
+"toys|LEGO": [
+"lego bricks",
+"lego model"
+],
+"toys|MARBLES": [
+"glass marbles",
+"marbles toy"
+],
+"toys|MONKEY BARS": [
+"children monkey bars playground",
+"monkey bars"
+],
+"toys|PIGGY BANK": [
+"piggy bank white background",
+"piggy bank"
+],
+"toys|PUPPET": [
+"hand puppet",
+"puppet toy"
+],
+"toys|RATTLE": [
+"baby rattle toy",
+"rattle baby"
+],
+"toys|ROLLER SKATES": [
+"roller skates white background",
+"quad roller skates"
+],
+"toys|SEESAW": [
+"children on seesaw",
+"seesaw playground"
+],
+"toys|STACKING CUPS": [
+"stacking cups toy",
+"nesting cups toy"
+],
+"toys|TOY CAR": [
+"toy car white background",
+"toy car"
+],
+"toys|TOY KITCHEN": [
+"toy kitchen",
+"play kitchen children"
+],
+"toys|TRAIN SET": [
+"wooden toy train",
+"toy train set"
+],
+"toys|WAGON": [
+"red wagon toy",
+"child wagon"
+],
+"toys|BALLOON": [
+"balloon white background",
+"single red balloon"
+],
+"toys|BLOCKS": [
+"wooden toy blocks",
+"toy building blocks tower"
+],
+"toys|ROCKING HORSE": [
+"rocking horse",
+"wooden rocking horse"
+],
+"body|ANKLE": [
+"ankle foot",
+"human ankle"
+],
+"body|ARM": [
+"child arm raised",
+"human arm"
+],
+"body|EYELASH": [
+"eyelashes close up",
+"eye lashes"
+],
+"body|FIST": [
+"clenched fist",
+"fist hand"
+],
+"body|FOOTPRINT": [
+"footprint in sand",
+"bare footprint"
+],
+"body|FRECKLES": [
+"freckles girl",
+"freckled face child"
+],
+"body|HEEL": [
+"human heel foot",
+"bare foot heel"
+],
+"body|MEDICINE": [
+"medicine pills bottle",
+"medicine syrup spoon"
+],
+"body|TOE": [
+"bare toes",
+"toes feet"
+],
+"body|HAND": [
+"open hand palm",
+"child hand"
+],
+"body|KNEE": [
+"knee",
+"child knee"
+],
+"body|SHOULDER": [
+"shoulder",
+"bare shoulder"
+],
+"body|TEETH": [
+"smiling teeth child",
+"toothy smile"
+],
+"body|TONGUE": [
+"child sticking out tongue",
+"tongue out"
+],
+"clothes|BANDANA": [
+"bandana",
+"bandana head"
+],
+"clothes|BLOUSE": [
+"blouse white background",
+"blouse"
+],
+"clothes|CARDIGAN": [
+"cardigan white background",
+"cardigan sweater"
+],
+"clothes|HIGH HEELS": [
+"high heels shoes white background",
+"high heel shoe"
+],
+"clothes|MASK": [
+"face mask white background",
+"surgical mask"
+],
+"clothes|PANTS": [
+"trousers white background",
+"jeans white background"
+],
+"clothes|RAINCOAT": [
+"child raincoat",
+"yellow raincoat"
+],
+"clothes|SHIRT": [
+"shirt white background",
+"shirt on hanger"
+],
+"clothes|SHOELACES": [
+"shoelaces sneaker",
+"tying shoelaces"
+],
+"clothes|SLIPPERS": [
+"slippers white background",
+"house slippers"
+],
+"clothes|TRACKSUIT": [
+"tracksuit",
+"tracksuit jacket"
+],
+"clothes|TSHIRT": [
+"t-shirt white background",
+"t-shirt"
+],
+"clothes|SHOES": [
+"shoes white background",
+"pair of shoes"
+],
+"school|BOOK": [
+"book white background",
+"open book"
+],
+"school|BULLETIN BOARD": [
+"bulletin board",
+"cork board"
+],
+"school|DESK": [
+"school desk",
+"desk white background"
+],
+"school|ERASER": [
+"eraser white background",
+"rubber eraser"
+],
+"school|HIGHLIGHTER": [
+"highlighter pen",
+"highlighter marker"
+],
+"school|MATH": [
+"mathematics blackboard",
+"math worksheet child"
+],
+"school|PROTRACTOR": [
+"protractor white background",
+"protractor"
+],
+"school|RULER": [
+"ruler white background",
+"wooden ruler"
+],
+"school|SHARPENER": [
+"pencil sharpener white background",
+"pencil sharpener"
+],
+"school|STICKER": [
+"stickers",
+"sticker sheet"
+],
+"school|WORKSHEET": [
+"worksheet child",
+"child doing homework"
+],
+"school|PAPER": [
+"sheet of paper",
+"paper stack"
+],
+"school|TAPE": [
+"adhesive tape roll",
+"sticky tape"
+],
+"sports|BAT": [
+"baseball bat",
+"cricket bat"
+],
+"sports|CHESS": [
+"chess pieces",
+"chess board"
+],
+"sports|DIVING": [
+"diving board jump",
+"diver jumping pool"
+],
+"sports|FOOTBALL": [
+"football ball",
+"soccer ball white background"
+],
+"sports|GOALKEEPER": [
+"goalkeeper save",
+"goalkeeper"
+],
+"sports|OLYMPICS": [
+"olympic rings",
+"olympic torch"
+],
+"sports|REFEREE": [
+"football referee",
+"referee whistle"
+],
+"sports|RUGBY": [
+"rugby ball",
+"rugby player"
+],
+"sports|WEIGHTLIFTING": [
+"weightlifting",
+"weightlifter"
+],
+"sports|WHISTLE": [
+"whistle white background",
+"metal whistle"
+],
+"sports|JUMP ROPE": [
+"child jumping rope",
+"skipping rope"
+],
+"sports|TROPHY": [
+"trophy cup",
+"gold trophy"
+],
+"colors|GOLD": [
+"gold coins",
+"gold trophy"
+],
+"colors|IVORY": [
+"ivory roses",
+"ivory colored"
+],
+"colors|LIGHT BLUE": [
+"light blue balloon",
+"light blue sky"
+],
+"colors|LIME GREEN": [
+"lime green frog",
+"lime green leaf"
+],
+"colors|MAGENTA": [
+"magenta flower",
+"magenta orchid"
+],
+"colors|PINK": [
+"pink flamingo",
+"pink flower"
+],
+"colors|PURPLE": [
+"purple grapes",
+"purple flower"
+],
+"colors|RED": [
+"red apple",
+"red balloon"
+],
+"colors|SEA GREEN": [
+"sea green water",
+"green sea turtle"
+],
+"colors|TURQUOISE": [
+"turquoise water",
+"turquoise stone"
+],
+"colors|WHITE": [
+"white swan",
+"white eggs"
+],
+"fruits|DRIED MANGO": [
+"dried mango",
+"dried mango slices"
+],
+"fruits|GRAPEFRUIT": [
+"grapefruit fruit",
+"grapefruit"
+],
+"fruits|LONGKONG": [
+"longkong",
+"langsat fruit"
+],
+"fruits|MARIAN PLUM": [
+"marian plum",
+"maprang fruit"
+],
+"fruits|MELON": [
+"cantaloupe melon",
+"melon fruit"
+],
+"fruits|NECTARINE": [
+"nectarine fruit",
+"nectarines"
+],
+"fruits|PLUM": [
+"plums fruit",
+"plum"
+],
+"fruits|RAISIN": [
+"raisins",
+"raisins bowl"
+],
+"fruits|SANTOL": [
+"santol fruit",
+"Sandoricum koetjape fruit"
+],
+"fruits|SLICE": [
+"slice of watermelon",
+"slice of orange"
+],
+"fruits|ORANGE": [
+"orange fruit",
+"oranges"
+],
+"technology|BATTERY": [
+"AA battery",
+"battery white background"
+],
+"technology|CIRCUIT BOARD": [
+"circuit board",
+"printed circuit board"
+],
+"technology|FLASH DRIVE": [
+"USB flash drive",
+"flash drive white background"
+],
+"technology|GAME CONSOLE": [
+"video game console",
+"game console white background"
+],
+"technology|GAME CONTROLLER": [
+"game controller",
+"gamepad white background"
+],
+"technology|KEYBOARD": [
+"computer keyboard",
+"keyboard white background"
+],
+"technology|MONITOR": [
+"computer monitor",
+"monitor white background"
+],
+"technology|POWER BANK": [
+"power bank",
+"power bank charger"
+],
+"technology|SOLAR PANEL": [
+"solar panel",
+"solar panel roof"
+],
+"technology|CAMERA": [
+"camera white background",
+"digital camera"
+],
+"technology|VIDEO": [
+"video camera",
+"filming video"
+],
+"vegetables|CASSAVA": [
+"cassava root",
+"cassava tuber"
+],
+"vegetables|CHINESE CABBAGE": [
+"napa cabbage",
+"chinese cabbage"
+],
+"vegetables|CORIANDER": [
+"coriander leaves",
+"cilantro bunch"
+],
+"vegetables|GALANGAL": [
+"galangal",
+"galangal root"
+],
+"vegetables|LEEK": [
+"leek white background",
+"leeks"
+],
+"vegetables|PARSLEY": [
+"parsley bunch",
+"parsley white background"
+],
+"vegetables|SQUASH": [
+"squash vegetable",
+"butternut squash"
+],
+"vegetables|TURNIP": [
+"turnip white background",
+"turnips"
+],
+"vegetables|WATER CHESTNUT": [
+"water chestnut",
+"water chestnuts peeled"
+],
+"vegetables|YAM": [
+"yam tuber",
+"yams"
+],
+"actions|BAKE": [
+"child baking cookies",
+"baking bread oven"
+],
+"actions|BRUSH": [
+"child brushing teeth",
+"brushing hair"
+],
+"actions|PICK": [
+"picking apples",
+"child picking flowers"
+],
+"actions|SING": [
+"child singing",
+"girl singing microphone"
+],
+"actions|SMELL": [
+"smelling flower",
+"child smelling flower"
+],
+"actions|SMILE": [
+"smiling child",
+"child smile portrait"
+],
+"actions|KICK": [
+"child kicking ball",
+"kicking football"
+],
+"numbers|DOZEN": [
+"dozen eggs",
+"egg carton"
+],
+"numbers|HALF": [
+"half apple",
+"half orange"
+],
+"numbers|MILLION": [
+"pile of coins",
+"lots of coins"
+],
+"numbers|THIRTEEN": [
+"house number 13",
+"number 13"
+],
+"numbers|THOUSAND": [
+"number 1000",
+"1000 sign"
+],
+"numbers|TWENTY": [
+"number 20",
+"house number 20"
+],
+"numbers|TWO": [
+"two apples",
+"two eggs"
+],
+"jobs|BAKER": [
+"baker bread",
+"baker"
+],
+"jobs|CHEF": [
+"chef cooking",
+"chef portrait"
+],
+"jobs|DOCTOR": [
+"doctor stethoscope",
+"doctor portrait"
+],
+"jobs|SECURITY GUARD": [
+"security guard",
+"security guard uniform"
+],
+"jobs|CLOWN": [
+"clown",
+"clown portrait"
+],
+"jobs|FLIGHT ATTENDANT": [
+"flight attendant",
+"flight attendant uniform"
+],
+"music|CELLO": [
+"cello",
+"cello white background"
+],
+"music|CLARINET": [
+"clarinet",
+"clarinet white background"
+],
+"music|METRONOME": [
+"metronome",
+"mechanical metronome"
+],
+"music|RECORDER": [
+"recorder flute",
+"recorder instrument"
+],
+"music|TRUMPET": [
+"trumpet",
+"trumpet white background"
+],
+"music|WIND CHIMES": [
+"wind chimes",
+"wind chime"
+],
+"nature|ACORN": [
+"acorn",
+"acorns"
+],
+"nature|FRANGIPANI": [
+"frangipani flower",
+"plumeria flower"
+],
+"nature|JASMINE": [
+"jasmine flower",
+"jasmine flowers"
+],
+"nature|PLANET": [
+"planet Jupiter",
+"planet Saturn"
+],
+"nature|SHELL": [
+"seashell",
+"seashell white background"
+],
+"nature|MOON": [
+"full moon",
+"moon"
+],
+"family|BOY": [
+"boy portrait",
+"smiling boy"
+],
+"family|GRANDFATHER": [
+"grandfather grandchild",
+"elderly man portrait"
+],
+"family|GRANDMOTHER": [
+"grandmother grandchild",
+"elderly woman portrait"
+],
+"family|GRANDPA": [
+"grandpa smiling",
+"old man smiling"
+],
+"family|NEWBORN": [
+"newborn baby",
+"newborn baby sleeping"
+],
+"opposites|EXPENSIVE": [
+"diamond ring",
+"expensive jewelry"
+],
+"opposites|NARROW": [
+"narrow alley",
+"narrow street"
+],
+"opposites|RICH": [
+"gold coins pile",
+"treasure gold"
+],
+"opposites|DIRTY": [
+"muddy child",
+"dirty hands mud"
+],
+"opposites|OLD": [
+"old man portrait",
+"elderly man"
+],
+"shapes|HEPTAGON": [
+"50 pence coin",
+"heptagonal"
+],
+"shapes|SPIRAL": [
+"spiral shell",
+"spiral staircase"
+],
+"shapes|TANGRAM": [
+"tangram",
+"tangram puzzle"
+],
+"shapes|TRIANGLE": [
+"triangle warning sign",
+"triangle road sign"
+],
+"weather|HAIL": [
+"hailstones",
+"hail"
+],
+"weather|THERMOMETER": [
+"thermometer",
+"outdoor thermometer"
+],
+"weather|ICE": [
+"ice cubes",
+"ice cube"
+],
+"feelings|COMFORTABLE": [
+"comfortable armchair",
+"child cosy blanket"
+],
+"feelings|SERIOUS": [
+"serious child face",
+"serious boy"
+],
+"time|HOURGLASS": [
+"hourglass",
+"hourglass white background"
+],
+"time|O'CLOCK": [
+"wall clock",
+"alarm clock"
+],
+"places|HOUSE": [
+"house front",
+"small house"
+],
+"home|BATH": [
+"bathtub",
+"bathtub white"
+],
+"home|BOTTLE": [
+"bottle white background",
+"water bottle"
+],
+"home|BOWL": [
+"bowl white background",
+"ceramic bowl"
+],
+"home|CARPET": [
+"rug carpet",
+"carpet"
+],
+"home|COMPUTER": [
+"desktop computer",
+"laptop computer"
+],
+"home|CUP": [
+"cup white background",
+"mug"
+],
+"home|FORK": [
+"fork white background",
+"fork"
+],
+"home|HANGER": [
+"clothes hanger",
+"coat hanger"
+],
+"home|KETTLE": [
+"kettle white background",
+"electric kettle"
+],
+"home|KNIFE": [
+"table knife",
+"butter knife"
+],
+"home|MICROWAVE": [
+"microwave oven",
+"microwave oven white background"
+],
+"home|PAN": [
+"frying pan white background",
+"frying pan"
+],
+"home|PILLOW": [
+"pillow white background",
+"pillow"
+],
+"home|PLATE": [
+"plate white background",
+"empty plate"
+],
+"home|RICE COOKER": [
+"rice cooker",
+"electric rice cooker"
+],
+"home|SHELF": [
+"bookshelf",
+"shelf"
+],
+"home|SOFA": [
+"sofa",
+"couch white background"
+],
+"home|SPOON": [
+"spoon white background",
+"spoon"
+],
+"home|TABLE": [
+"wooden table",
+"table white background"
+],
+"home|TOOTHBRUSH": [
+"toothbrush white background",
+"toothbrush"
+],
+"home|TV": [
+"television set",
+"flat screen television"
+],
+"home|KEY": [
+"key white background",
+"house key"
+],
+"food|BREAKFAST": [
+"breakfast plate"
+],
+"food|BUTTER": [
+"butter dish"
+],
+"food|CAKE": [
+"birthday cake"
+],
+"food|CANDY": [
+"candy sweets"
+],
+"food|CEREAL": [
+"breakfast cereal bowl"
+],
+"food|CHEESE": [
+"cheese wedge"
+],
+"food|CHICKEN RICE": [
+"Hainanese chicken rice"
+],
+"food|CHOCOLATE": [
+"chocolate bar"
+],
+"food|COCOA": [
+"hot cocoa mug"
+],
+"food|EGG": [
+"chicken eggs"
+],
+"food|GARLIC": [
+"garlic bulb"
+],
+"food|GRILLED PORK": [
+"moo ping"
+],
+"food|HAM": [
+"sliced ham"
+],
+"food|KETCHUP": [
+"ketchup bottle"
+],
+"food|LUNCH": [
+"lunch box"
+],
+"food|ONION": [
+"onion bulb"
+],
+"food|PEPPER": [
+"black pepper"
+],
+"food|PIE": [
+"apple pie"
+],
+"food|POPCORN": [
+"popcorn bowl"
+],
+"food|PUDDING": [
+"pudding dessert"
+],
+"food|SEAWEED": [
+"nori seaweed"
+],
+"food|SMOOTHIE": [
+"smoothie glass"
+],
+"food|SOUP": [
+"bowl of soup"
+],
+"food|STEAK": [
+"steak plate"
+],
+"food|TACO": [
+"tacos"
+],
+"food|TOAST": [
+"toast bread slice"
+],
+"food|WAFFLE": [
+"waffle"
+],
+"food|YOGURT": [
+"yogurt bowl"
+],
+"food|DINNER": [
+"dinner plate"
+],
+"food|TOM YUM": [
+"tom yum soup"
+]
+}

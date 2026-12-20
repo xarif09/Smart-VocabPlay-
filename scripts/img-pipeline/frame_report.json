@@ -999,31 +999,32 @@
  },
  "animals|GIRAFFE": {
   "how": "yolo+sal",
-  "src_edges": "B",
-  "fill": 1.128,
-  "fits": false,
-  "tight": true,
+  "src_edges": "",
+  "fill": 0.793,
+  "fits": true,
+  "tight": false,
   "loose": false,
   "margins": [
-   -0.064,
-   0.106,
-   -0.064,
-   0.009
+   0.103,
+   0.082,
+   0.104,
+   0.142
   ],
-  "cut": "LR",
-  "src_px": 640,
+  "cut": "",
+  "src_px": 1062,
   "box": [
-   0.228,
-   0.106,
-   0.792,
-   0.991
+   0.103,
+   0.123,
+   0.896,
+   0.816
   ],
-  "score": 0.0,
-  "title": "File:Giraffe Ithala KZN South Africa Luca Galuzzi 2004.JPG",
+  "score": 1.0,
+  "title": "File:Giraffe standing in grass - DPLA - c15db26d625323f71f0e39a086fa5cf3.jpg",
   "v": 3,
-  "src_w": 1280,
-  "src_h": 853,
-  "flag": "cannot fit (fill 1.128), cut LR, source edge B"
+  "src_w": 1062,
+  "src_h": 1586,
+  "origin": "hunt",
+  "flag": ""
  },
  "animals|GOAT": {
   "how": "yolo+sal",
